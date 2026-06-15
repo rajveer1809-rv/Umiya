@@ -3946,24 +3946,23 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.ba-before-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  overflow: hidden;
-  z-index: 3;
+  border-radius: var(--radius-md);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .ba-img-before {
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  max-width: none;
+  z-index: 3;
+  border-radius: var(--radius-md);
+  will-change: clip-path;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .ba-divider {
@@ -6206,4 +6205,538 @@ main {
     height: 6px;
   }
 }
+
+/* ==========================================================================
+   Antigravity Premium Mobile Responsiveness Upgrades
+   ========================================================================== */
+
+/* Hamburger menu button */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1100;
+}
+
+.mobile-menu-toggle .hamburger-line {
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--color-navy);
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-toggle.open .hamburger-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.mobile-menu-toggle.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.open .hamburger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 60px;
+    gap: 35px;
+    transition: left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    z-index: 1050;
+  }
+
+  .nav-menu.mobile-open {
+    left: 0;
+  }
+
+  .nav-link {
+    font-size: 18px !important;
+  }
+
+  /* Catalog Filter Navigation horizontal scrolling on mobile */
+  .filter-nav {
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    justify-content: flex-start !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 25px !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .filter-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .filter-nav li {
+    display: inline-block !important;
+    flex-shrink: 0;
+  }
+
+  /* Responsive Canvas Heights for Visualizer and Product Image */
+  .product-image-canvas,
+  .room-visualizer-panel {
+    height: 300px !important;
+  }
+  
+  /* Prevent background frame alignment glitches on mobile */
+  .about-frame-bg {
+    height: 250px !important;
+  }
+
+  /* Before/After Widget Mobile Optimization */
+  .ba-widget {
+    height: 280px !important;
+    touch-action: pan-y;
+  }
+
+  /* Blueprint Map Frame Mobile Ratio Scaling to align Hotspots */
+  .blueprint-map-frame {
+    min-height: auto !important;
+    aspect-ratio: 16/10 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-image-canvas,
+  .room-visualizer-panel {
+    height: 230px !important;
+  }
+  .ba-widget {
+    height: 200px !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .ba-widget {
+    height: 180px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .sectors-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .sector-card {
+    padding: 30px 24px !important;
+  }
+}
+
+/* Signature Projects Wall Bento Grid Mobile Optimizations */
+@media (max-width: 991px) {
+  .bento-wall {
+    grid-auto-rows: 280px !important;
+  }
+  .bento-card-overlay {
+    padding: 20px !important;
+  }
+  .bento-card-title {
+    font-size: 16px !important;
+  }
+  .bento-card-hover-details {
+    margin-top: 12px !important;
+  }
+  .bento-stat-row {
+    padding: 4px 0 !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Product Details Page Mobile Responsiveness */
+.finish-options-list {
+  flex-wrap: wrap !important;
+}
+
+@media (max-width: 575px) {
+  .assurances-grid {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+  }
+  .calc-btn-group {
+    flex-direction: row !important;
+    gap: 8px !important;
+  }
+  .paint-calculator-card {
+    padding: 16px !important;
+    margin-top: 16px !important;
+  }
+  .calc-result-display {
+    padding: 14px !important;
+    margin-top: 16px !important;
+  }
+  .calc-result-number {
+    font-size: 22px !important;
+  }
+  .calc-toggle-btn {
+    padding: 8px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Before/After Tab List mobile swipeable layout */
+@media (max-width: 768px) {
+  .ba-tab-list {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    gap: 10px !important;
+    padding-bottom: 8px !important;
+    scrollbar-width: none !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+  }
+  .ba-tab-list::-webkit-scrollbar {
+    display: none !important;
+  }
+  .ba-tab-btn {
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    flex-shrink: 0 !important;
+    justify-content: center !important;
+  }
+  .ba-tab-arrow {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .ba-tab-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 20px !important;
+    margin-top: 15px !important;
+    overflow-x: visible !important;
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+  .ba-tab-btn {
+    width: 100% !important;
+    padding: 10px 6px !important;
+    font-size: 11px !important;
+    text-align: center !important;
+    justify-content: center !important;
+    flex-shrink: unset !important;
+  }
+  .ba-tab-title {
+    font-size: 11px !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+}
+
+/* Product Details Page CTAs Responsiveness */
+.product-details-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn-details-inquiry,
+.btn-whatsapp-inquiry {
+  display: inline-flex !important;
+  width: 100% !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding: 16px 36px !important;
+  font-family: var(--font-display) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: var(--shadow-md) !important;
+  transition: var(--transition) !important;
+  border: none !important;
+  gap: 10px !important;
+}
+
+.btn-details-inquiry {
+  background-color: var(--text-main) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-details-inquiry:hover {
+  background-color: var(--color-gold-dark) !important;
+  transform: translateY(-2px) !important;
+}
+
+.btn-whatsapp-inquiry {
+  background-color: #25D366 !important;
+  color: #FFFFFF !important;
+}
+
+.btn-whatsapp-inquiry:hover {
+  background-color: #1ebd56 !important;
+  transform: translateY(-2px) !important;
+}
+
+@media (max-width: 768px) {
+  .product-details-ctas {
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 24px !important;
+  }
+  .btn-details-inquiry,
+  .btn-whatsapp-inquiry {
+    width: 100% !important;
+    padding: 14px 20px !important;
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    height: 50px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .product-details-content-right h2 {
+    font-size: 18px !important;
+    margin-bottom: 8px !important;
+  }
+  .product-detail-price-row {
+    margin-bottom: 10px !important;
+    padding-bottom: 8px !important;
+    gap: 6px !important;
+  }
+  .product-detail-price {
+    font-size: 14px !important;
+  }
+  .product-description-text {
+    font-size: 12px !important;
+    margin-bottom: 12px !important;
+    line-height: 1.4 !important;
+  }
+  .product-option-title {
+    font-size: 10px !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.2px !important;
+  }
+  .finish-badge {
+    padding: 4px 8px !important;
+    font-size: 10px !important;
+  }
+  .paint-calculator-card {
+    padding: 12px !important;
+    margin-top: 12px !important;
+  }
+  .calc-input-group {
+    margin-bottom: 10px !important;
+  }
+  .calc-label {
+    font-size: 10px !important;
+    margin-bottom: 2px !important;
+  }
+  .calc-toggle-btn {
+    padding: 5px 6px !important;
+    font-size: 10px !important;
+  }
+  .calc-result-display {
+    padding: 8px !important;
+    margin-top: 10px !important;
+  }
+  .calc-result-number {
+    font-size: 16px !important;
+  }
+  .calc-result-text {
+    font-size: 10.5px !important;
+  }
+  .product-details-ctas {
+    margin-top: 12px !important;
+    gap: 6px !important;
+  }
+  .btn-details-inquiry,
+  .btn-whatsapp-inquiry {
+    height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.2px !important;
+    width: 100% !important;
+  }
+  .btn-whatsapp-inquiry svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .assurances-grid {
+    margin: 12px 0 !important;
+    padding: 10px 0 !important;
+    gap: 8px !important;
+  }
+  .assurance-text-title {
+    font-size: 11px !important;
+  }
+  .assurance-text-desc {
+    font-size: 10px !important;
+  }
+  .product-details-main-section {
+    padding: 16px 0 40px 0 !important;
+  }
+  .container-xl {
+    padding: 0 16px !important;
+  }
+  .details-grid-wrapper {
+    gap: 20px !important;
+  }
+  .color-shades-explorer {
+    padding: 12px !important;
+    margin-top: 12px !important;
+  }
+  .shades-swatches-grid {
+    gap: 8px !important;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)) !important;
+  }
+  .shade-swatch-circle {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .visualizer-options-bar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .visualizer-option-btn {
+    padding: 4px 8px !important;
+    font-size: 10px !important;
+  }
+  .logo img {
+    height: 38px !important;
+  }
+  .logo div span:first-child {
+    font-size: 15px !important;
+  }
+  .logo div span:last-child {
+    font-size: 8px !important;
+  }
+  .nav-container {
+    height: 60px !important;
+  }
+  .mobile-menu-toggle {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
+/* Comprehensive Sizing Scale-Down for Mobile Viewports */
+@media (max-width: 768px) {
+  .product-details-content-right h2 {
+    font-size: 22px !important;
+    margin-bottom: 10px !important;
+  }
+  .product-detail-price-row {
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+    gap: 8px !important;
+  }
+  .product-detail-price {
+    font-size: 15px !important;
+  }
+  .product-description-text {
+    font-size: 12.5px !important;
+    margin-bottom: 16px !important;
+    line-height: 1.45 !important;
+  }
+  .product-option-title {
+    font-size: 11px !important;
+    margin-bottom: 6px !important;
+    letter-spacing: 0.5px !important;
+  }
+  .finish-badge {
+    padding: 5px 10px !important;
+    font-size: 10.5px !important;
+  }
+  .paint-calculator-card {
+    padding: 14px !important;
+    margin-top: 14px !important;
+  }
+  .calc-input-group {
+    margin-bottom: 12px !important;
+  }
+  .calc-label {
+    font-size: 10.5px !important;
+    margin-bottom: 4px !important;
+  }
+  .calc-toggle-btn {
+    padding: 6px 8px !important;
+    font-size: 10.5px !important;
+  }
+  .calc-result-display {
+    padding: 10px !important;
+    margin-top: 12px !important;
+  }
+  .calc-result-number {
+    font-size: 18px !important;
+  }
+  .calc-result-text {
+    font-size: 11.5px !important;
+  }
+  .product-details-ctas {
+    margin-top: 14px !important;
+    gap: 8px !important;
+  }
+  .btn-details-inquiry,
+  .btn-whatsapp-inquiry {
+    height: 42px !important;
+    padding: 10px 14px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.5px !important;
+  }
+  .assurances-grid {
+    margin: 16px 0 !important;
+    padding: 12px 0 !important;
+    gap: 10px !important;
+  }
+  .assurance-text-title {
+    font-size: 11.5px !important;
+  }
+  .assurance-text-desc {
+    font-size: 10.5px !important;
+  }
+  .product-details-main-section {
+    padding: 24px 0 60px 0 !important;
+  }
+}
+
+
+
+
+
+
 

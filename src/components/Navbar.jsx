@@ -1,6 +1,17 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
 export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen)
+  }
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false)
+  }
+
   return (
     <>
       {/* Top Bar */}
@@ -52,7 +63,7 @@ export default function Navbar() {
       {/* Main Header */}
       <header className="site-header">
         <div className="container-xl nav-container">
-          <NavLink to="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
+          <NavLink to="/" className="logo" onClick={closeMobileMenu} style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
             <img src="/logo-removebg-preview.png" alt="UMIYA Logo" style={{ height: '48px', width: 'auto', objectFit: 'contain' }} />
             <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
               <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', letterSpacing: '1px', lineHeight: 1.1 }}>Umiya</span>
@@ -60,30 +71,41 @@ export default function Navbar() {
             </div>
           </NavLink>
 
+          {/* Hamburger Menu Toggle */}
+          <button 
+            className={`mobile-menu-toggle ${mobileMenuOpen ? 'open' : ''}`} 
+            onClick={toggleMobileMenu} 
+            aria-label="Toggle menu"
+          >
+            <span className="hamburger-line"></span>
+            <span className="hamburger-line"></span>
+            <span className="hamburger-line"></span>
+          </button>
+
           <nav>
-            <ul className="nav-menu">
+            <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-open' : ''}`}>
               <li>
-                <NavLink to="/" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                <NavLink to="/" onClick={closeMobileMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                   Home
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/about" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                <NavLink to="/about" onClick={closeMobileMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                   About Us
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/services" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                <NavLink to="/services" onClick={closeMobileMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                   Services
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/products" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                <NavLink to="/products" onClick={closeMobileMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                   Products
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/contact" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                <NavLink to="/contact" onClick={closeMobileMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                   Contact Us
                 </NavLink>
               </li>

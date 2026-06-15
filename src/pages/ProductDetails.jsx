@@ -500,7 +500,7 @@ export default function ProductDetails() {
       </section>
 
       {/* Main product container */}
-      <section style={{ backgroundColor: '#FFFFFF', padding: '60px 0 100px 0' }}>
+      <section className="product-details-main-section" style={{ backgroundColor: '#FFFFFF', padding: '60px 0 100px 0' }}>
         <div className="container-xl">
           <div className="details-grid-wrapper">
             
@@ -802,13 +802,13 @@ export default function ProductDetails() {
                           className={`calc-toggle-btn ${numCoats === 1 ? 'active' : ''}`}
                           onClick={() => setNumCoats(1)}
                         >
-                          1 Coat (Touch-up / Primer)
+                          1 Coat
                         </button>
                         <button 
                           className={`calc-toggle-btn ${numCoats === 2 ? 'active' : ''}`}
                           onClick={() => setNumCoats(2)}
                         >
-                          2 Coats (Standard Finish)
+                          2 Coats
                         </button>
                       </div>
                     </div>
@@ -825,29 +825,28 @@ export default function ProductDetails() {
                   </div>
                 )}
 
-                {/* Call to Actions */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '30px' }}>
-                  <Link 
-                    to="/contact" 
-                    className="btn-solid-dark" 
-                    style={{ display: 'inline-flex', width: '100%', justifyContent: 'center', textAlign: 'center', padding: '16px 24px', fontSize: '14px', fontWeight: 600 }}
-                  >
-                    Send Official Inquiry / Get Quote ➔
-                  </Link>
+                 {/* Call to Actions */}
+                 <div className="product-details-ctas">
+                   <Link 
+                     to="/contact" 
+                     className="btn-solid-dark btn-details-inquiry"
+                   >
+                     Inquire / Get Quote ➔
+                   </Link>
 
-                  {/* Add WhatsApp CTA to direct chat with a professional */}
-                  <a 
-                    href={`https://wa.me/919876543210?text=Hi%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(product.name)}.%20Selected%20size%3A%20${selectedSize}.`}
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="btn-whatsapp-inquiry"
-                  >
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.864.002-2.637-1.023-5.116-2.887-6.98C16.584 1.897 14.1 1.87 11.75 1.87 6.31 1.87 1.88 6.29 1.876 11.737c-.001 1.637.498 3.23 1.446 4.82L2.39 21.02l4.257-1.866zm12.355-6.233c-.328-.164-1.942-.96-2.242-1.07-.3-.11-.518-.164-.736.164-.218.327-.844 1.07-1.034 1.289-.19.217-.38.245-.708.081-.328-.163-1.385-.51-2.638-1.627-.975-.87-1.633-1.946-1.824-2.274-.19-.328-.02-.505.143-.668.148-.147.328-.382.492-.573.164-.19.218-.328.328-.546.11-.218.055-.41-.027-.573-.082-.164-.736-1.775-1.01-2.43-.267-.64-.535-.55-.736-.56-.19-.01-.409-.01-.627-.01-.218 0-.573.082-.873.41-.3.327-1.145 1.12-1.145 2.73 0 1.61 1.173 3.166 1.336 3.385.164.218 2.3 3.515 5.578 4.93.78.337 1.39.539 1.86.688.784.249 1.497.214 2.06.13.629-.094 1.942-.793 2.215-1.558.272-.765.272-1.42.19-1.557-.081-.137-.272-.218-.6-.382z"/>
-                    </svg>
-                    Chat with Product Expert
-                  </a>
-                </div>
+                   {/* Add WhatsApp CTA to direct chat with a professional */}
+                   <a 
+                     href={`https://wa.me/919876543210?text=Hi%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(product.name)}.%20Selected%20size%3A%20${selectedSize}.`}
+                     target="_blank" 
+                     rel="noreferrer"
+                     className="btn-whatsapp-inquiry"
+                   >
+                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                       <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.864.002-2.637-1.023-5.116-2.887-6.98C16.584 1.897 14.1 1.87 11.75 1.87 6.31 1.87 1.88 6.29 1.876 11.737c-.001 1.637.498 3.23 1.446 4.82L2.39 21.02l4.257-1.866zm12.355-6.233c-.328-.164-1.942-.96-2.242-1.07-.3-.11-.518-.164-.736.164-.218.327-.844 1.07-1.034 1.289-.19.217-.38.245-.708.081-.328-.163-1.385-.51-2.638-1.627-.975-.87-1.633-1.946-1.824-2.274-.19-.328-.02-.505.143-.668.148-.147.328-.382.492-.573.164-.19.218-.328.328-.546.11-.218.055-.41-.027-.573-.082-.164-.736-1.775-1.01-2.43-.267-.64-.535-.55-.736-.56-.19-.01-.409-.01-.627-.01-.218 0-.573.082-.873.41-.3.327-1.145 1.12-1.145 2.73 0 1.61 1.173 3.166 1.336 3.385.164.218 2.3 3.515 5.578 4.93.78.337 1.39.539 1.86.688.784.249 1.497.214 2.06.13.629-.094 1.942-.793 2.215-1.558.272-.765.272-1.42.19-1.557-.081-.137-.272-.218-.6-.382z"/>
+                     </svg>
+                     Chat with an Expert
+                   </a>
+                 </div>
 
                 {/* Guarantee Assurances Card */}
                 <div className="assurances-grid">

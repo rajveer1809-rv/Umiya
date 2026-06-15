@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import ScrollReveal from '../components/ScrollReveal'
 
@@ -48,20 +48,6 @@ export default function Home() {
   // Before & After Interactive States
   const [beforeAfterTab, setBeforeAfterTab] = useState('Exterior Facades')
   const [sliderPosition, setSliderPosition] = useState(50)
-  const widgetRef = useRef(null)
-  const [widgetWidth, setWidgetWidth] = useState(500)
-
-  // Measure before/after widget size
-  useEffect(() => {
-    const handleResize = () => {
-      if (widgetRef.current) {
-        setWidgetWidth(widgetRef.current.offsetWidth)
-      }
-    }
-    handleResize()
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [beforeAfterTab])
 
   // Before & After Data Mapping
   const beforeAfterData = {
@@ -109,6 +95,9 @@ export default function Home() {
   const handleTouchMove = (e) => {
     if (e.touches[0]) {
       handleBAInteraction(e.touches[0].clientX, e.currentTarget)
+      if (e.cancelable) {
+        e.preventDefault()
+      }
     }
   }
 
@@ -1354,24 +1343,18 @@ export default function Home() {
 
             <ScrollReveal animation="fade-in-right">
               <div 
-                ref={widgetRef}
                 className="ba-widget"
                 onMouseMove={handleMouseMove}
                 onTouchMove={handleTouchMove}
               >
                 <img src={currentBA.after} className="ba-img-after" alt="After treatment" loading="lazy" />
-                <div 
-                  className="ba-before-wrapper" 
-                  style={{ width: `${sliderPosition}%` }}
-                >
-                  <img 
-                    src={currentBA.before} 
-                    className="ba-img-before" 
-                    style={{ width: widgetWidth }}
-                    alt="Before treatment" 
-                    loading="lazy"
-                  />
-                </div>
+                <img 
+                  src={currentBA.before} 
+                  className="ba-img-before" 
+                  style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+                  alt="Before treatment" 
+                  loading="lazy"
+                />
                 <div 
                   className="ba-divider" 
                   style={{ left: `${sliderPosition}%` }}
