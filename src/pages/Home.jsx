@@ -694,21 +694,21 @@ export default function Home() {
     }
   ]
   const [activeCaseIndex, setActiveCaseIndex] = useState(0)
+  const [consultOpen, setConsultOpen] = useState(false)
 
-  // Hero Section Dynamic Text Slideshow Data
   const slides = [
     {
       tagline: 'Premium Surface & Coatings Depot',
-      headline: 'Surfaces That Last.<br />Spaces That Inspire.',
-      subheadline: 'Residential, Commercial & Industrial Coating Solutions. Sourcing directly from authorized brand depots in Ankleshwar since 2005.',
-      primaryBtnText: 'View Projects',
-      primaryBtnLink: '#projects-section',
-      secondaryBtnText: 'Book Site Inspection',
-      secondaryBtnLink: '/contact?subject=Request Site Visit'
+      headline: 'Colours That Transform Lives.<br /><span class="hero-script">Spaces That Inspire.</span>',
+      subheadline: 'Premium paints, coatings and expert solutions for beautiful, lasting impressions.',
+      primaryBtnText: 'Explore Products',
+      primaryBtnLink: '/products',
+      secondaryBtnText: 'Our Projects',
+      secondaryBtnLink: '#projects-section'
     },
     {
       tagline: 'Premium Brands & Tech Tinting',
-      headline: 'Vibrant Spaces.<br />Precision Colors.',
+      headline: 'Vibrant Spaces.<br /><span class="hero-script">Precision Colors.</span>',
       subheadline: 'Computerized shade combinations matching 1,500+ colors from Asian Paints, Berger, and Dulux.',
       primaryBtnText: 'View Shades',
       primaryBtnLink: '/products',
@@ -717,7 +717,7 @@ export default function Home() {
     },
     {
       tagline: 'Structural & Moisture Shields',
-      headline: 'Dampness Defended.<br />Epoxy Engineered.',
+      headline: 'Dampness Defended.<br /><span class="hero-script">Epoxy Engineered.</span>',
       subheadline: 'High-build epoxy coatings and elastomeric water shields to safeguard regional warehouses and homes.',
       primaryBtnText: 'Waterproofing Care',
       primaryBtnLink: '/services#waterproofing-systems',
@@ -771,10 +771,7 @@ export default function Home() {
       />
 
       {/* 1. HERO SECTION WITH DYNAMIC SLIDESHOW & SLOW ZOOM */}
-      <section 
-        className="home-hero-cinematic zoom-effect" 
-        style={{ backgroundImage: `url('/home_hero.png')` }}
-      >
+      <section className="home-hero-cinematic">
         <div className="home-hero-overlay"></div>
         <div className="container-xl home-hero-container">
           <div className="home-hero-content">
@@ -796,13 +793,82 @@ export default function Home() {
                       {slides[currentSlide].primaryBtnText}
                     </Link>
                   )}
-                  <Link to={slides[currentSlide].secondaryBtnLink} className="btn-outline-white">
-                    {slides[currentSlide].secondaryBtnText}
-                  </Link>
+                  {slides[currentSlide].secondaryBtnLink.startsWith('#') ? (
+                    <a href={slides[currentSlide].secondaryBtnLink} className="btn-outline-white">
+                      {slides[currentSlide].secondaryBtnText}
+                    </a>
+                  ) : (
+                    <Link to={slides[currentSlide].secondaryBtnLink} className="btn-outline-white">
+                      {slides[currentSlide].secondaryBtnText}
+                    </Link>
+                  )}
                 </div>
               </div>
             </ScrollReveal>
           </div>
+
+          {/* Static Features Row */}
+          <div className="home-hero-features">
+            <div className="home-hero-feature-item">
+              <div className="home-hero-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 11 2 2 4-4"/>
+                </svg>
+              </div>
+              <div className="home-hero-feature-text">
+                <span className="home-hero-feature-title">Premium Quality</span>
+                <span className="home-hero-feature-subtitle">100% Genuine Brands</span>
+              </div>
+            </div>
+            
+            <div className="home-hero-feature-item">
+              <div className="home-hero-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 2a7 7 0 0 0-7 7c0 2.3 1 3.5 1.5 4.5.5.8.5 1.5.5 2.5v1a3 3 0 0 0 6 0v-1c0-1 0-1.7.5-2.5C14 12.5 15 11.3 15 9a7 7 0 0 0-3-7z"/>
+                  <circle cx="7.5" cy="10.5" r="1" fill="currentColor"/>
+                  <circle cx="11.5" cy="7.5" r="1" fill="currentColor"/>
+                  <circle cx="16.5" cy="9.5" r="1" fill="currentColor"/>
+                  <circle cx="15.5" cy="14.5" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+              <div className="home-hero-feature-text">
+                <span className="home-hero-feature-title">Wide Range of Colours</span>
+                <span className="home-hero-feature-subtitle">1,500+ Shade Options</span>
+              </div>
+            </div>
+            
+            <div className="home-hero-feature-item">
+              <div className="home-hero-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="4" y="3" width="16" height="6" rx="1"/>
+                  <path d="M6 9v6a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/>
+                  <path d="M12 18v4"/>
+                </svg>
+              </div>
+              <div className="home-hero-feature-text">
+                <span className="home-hero-feature-title">Long Lasting Performance</span>
+                <span className="home-hero-feature-subtitle">Durable Coatings</span>
+              </div>
+            </div>
+            
+            <div className="home-hero-feature-item">
+              <div className="home-hero-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div className="home-hero-feature-text">
+                <span className="home-hero-feature-title">Expert Support</span>
+                <span className="home-hero-feature-subtitle">Dedicated Assistance</span>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         {/* Dynamic Slide Indicators */}
@@ -2067,7 +2133,28 @@ export default function Home() {
       </section>
 
       {/* 14. FLOATING CONSULTATION WIDGET */}
-      <div className="floating-consultation-card">
+      <button 
+        className={`floating-consult-trigger ${consultOpen ? 'hidden' : ''}`}
+        onClick={() => setConsultOpen(true)}
+        aria-label="Open Consultation Guidance"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span className="trigger-tooltip">Help Selecting?</span>
+      </button>
+
+      <div className={`floating-consultation-card ${consultOpen ? 'visible' : ''}`}>
+        <button 
+          className="floating-consult-close" 
+          onClick={() => setConsultOpen(false)} 
+          aria-label="Close Guidance Card"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
         <span className="floating-consult-badge">Help Selecting?</span>
         <p className="floating-consult-desc">Get professional guidance on paints and coatings.</p>
         <Link to="/contact?subject=Floating Widget Consultation" className="floating-consult-btn">
